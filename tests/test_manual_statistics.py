@@ -1,4 +1,4 @@
-"""Artificial input tests for the manually executed statistical steps."""
+"""Synthetic tests for the retained clinical and imaging input assembly steps."""
 from pathlib import Path
 import json
 import math
@@ -9,13 +9,9 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import step_support
-from pet_vns_prediction import paper_settings,core,sensitivity
+from pet_vns_prediction import paper_settings
 from STEP05_clinical_data_assembly.table_io import assemble,align
 from STEP05_clinical_data_assembly.aggregate_features import aggregate
-from STEP06_regional_associations.run_associations import run_family
-from STEP07_prediction_models.evaluate_predictions import predictions_result
-from STEP08_sensitivity_analyses.run_sensitivity import processing_tables
-from STEP08_sensitivity_analyses.evaluate_processing_predictions import paired_comparison
 
 
 def fixture(n=30):
@@ -71,41 +67,6 @@ class ManualStatisticsTests(unittest.TestCase):
             self.assertTrue(result.loc[0,list(columns)].isna().all())
             with self.assertRaises(ValueError):aggregate([path,path],'pet')
 
-    def test_association_primary_and_twelve_counts(self):
-        cohort,c,p,t=fixture()
-        data,x,y=assemble(cohort,c,p,t,generate_splits=True)
-        with tempfile.TemporaryDirectory() as tmp:
-            path=Path(tmp)/'metadata.csv'
-            pd.DataFrame({'study_id':cohort.index,'scanner_indicator':[0,0,1]*10}).to_csv(path,index=False)
-            six=run_family(data,x,y,paper_settings(),path,'primary6')
-            twelve=run_family(data,x,y,paper_settings(),path,'morphometric12')
-            self.assertEqual(len(six['rows']),6)
-            self.assertEqual(len(twelve['rows']),12)
-            self.assertTrue(all(row['family_tests']==6 for row in six['rows']))
 
-    def test_processing_requires_all_variants_and_frozen_order(self):
-        cohort,c,p,t=fixture()
-        _,x,y=assemble(cohort,c,p,t,generate_splits=True)
-        payload={'study_ids':list(x.index),'variants':{k:p.to_numpy().tolist() for k in sensitivity.PREDICTION_VARIANTS}}
-        result=processing_tables(payload,x,paper_settings())
-        self.assertEqual(len(result),7)
-        del payload['variants']['pvc4']
-        with self.assertRaises(ValueError):processing_tables(payload,x,paper_settings())
-
-    def test_saved_predictions_validation(self):
-        ids=['artificialA','artificialB']
-        payload={'status':'PASS','participant_ids':ids,
-            'predictions':{key:[[.2,.8],[.3,.7]] for key in ('C','CP','CPT')}}
-        result=predictions_result(payload,ids,2)
-        self.assertEqual(result['predictions']['CP'].shape,(2,2))
-        with self.assertRaises(ValueError):predictions_result(payload,ids[::-1],2)
-
-    def test_paired_processing_direction_and_same_prediction(self):
-        y=np.array([0,1]*12);p=np.linspace(.1,.9,24)
-        result=paired_comparison(y,p,p,draws=12)
-        self.assertEqual(result['delta_auc'],0)
-        self.assertEqual(result['delta_brier'],0)
-        self.assertEqual(result['delta_auc_conditional95'],[0.,0.])
-
-
-if __name__=='__main__':unittest.main()
+if __name__ == "__main__":
+    unittest.main()

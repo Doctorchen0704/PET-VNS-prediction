@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: Please cite this release if you use the statistical analysis code.
+title: PET-VNS statistical analysis
+type: software
+authors:
+  - family-names: Chen
+    given-names: Aobo
+version: 1.2.0
+license: MIT

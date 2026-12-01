@@ -1,5 +1,10 @@
 # Release notes
 
+## Statistics 1.2.0
+
+- Replace the earlier regional, prediction and sensitivity entry points with the [standalone statistical release](statistics/README.md), keeping its source tree and checksums intact.
+- Keep the imaging and figure workflows and the unchanged four-model kernel. The [v1.1.0 manuscript snapshot](https://github.com/Doctorchen0704/PET-VNS-prediction/tree/5acf2247f6fc1a48ee813d6d9bb5ad580aafd184) remains available at its original commit.
+
 ## 1.1.0 — 2026-11-09
 
 - Added an independently invoked PET-scanner-adjusted C/CT/CP/CPT analysis under

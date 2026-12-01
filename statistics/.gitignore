@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*_PRIVATE.*
+*.npz
+*.nii
+*.nii.gz
+*.mgz
+reports/

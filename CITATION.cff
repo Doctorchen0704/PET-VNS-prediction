@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the exact repository commit used. Participant data are supplied separately under authorization."
+message: "This citation describes the stepwise workflow cited at submission (v1.1.0). For the v1.2.0 statistical package by Aobo Chen, use statistics/CITATION.cff."
 title: "PET-VNS-prediction: manually run stepwise analysis scripts"
 type: software
 version: 1.1.0
